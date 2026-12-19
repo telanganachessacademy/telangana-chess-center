@@ -30,7 +30,7 @@ export function Header() {
       href: "https://tcaonline.telanganachessacademy.com",
       isExternal: true,
     },
-    { name: "EVENTS", href: "/events" },
+    { name: "EVENTS", href: "https://tcachessevents.com/" },
     { name: "COURSES", href: "/courses" },
     { name: "OUR COACHES", href: "/coaches" },
     { name: "GALLERY", href: "/gallery" },
