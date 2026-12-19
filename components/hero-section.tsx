@@ -108,7 +108,7 @@ export function HeroSection() {
                 variant="outline"
                 className="border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white font-bold px-8 py-5 rounded-2xl shadow-xl transition-all duration-300 text-base sm:text-lg group backdrop-blur-md bg-white/80 w-full sm:w-auto cursor-pointer"
               >
-                <a href="https://www.telanganachessacademy.com/events" target="_blank" rel="noopener noreferrer">
+                <a href="https://tcachessevents.com/" target="_blank" rel="noopener noreferrer">
                   <Trophy className="w-5 h-5 mr-2 text-amber-500" />
                   EVENTS & TOURNAMENTS
                   <ChevronRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
