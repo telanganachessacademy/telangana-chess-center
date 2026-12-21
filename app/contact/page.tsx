@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import emailjs from "@emailjs/browser";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -59,53 +58,31 @@ export default function ContactPage() {
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSending(true);
-    setError(null);
 
-    const SERVICE_ID = "service_277ip99"; 
-    const TEMPLATE_ID = "template_s9g6lti";
-    const PUBLIC_KEY = "TSfE8gYMWCMjb7G4h";
+    const whatsappMessage = [
+      `New contact form inquiry - Telangana Chess Centre`,
+      "",
+      `Name: ${formData.name}`,
+      `Email: ${formData.email}`,
+      `Phone: ${formData.phone}`,
+      `Inquiry Type: ${formData.inquiryType}`,
+      `Subject: ${formData.subject}`,
+      "",
+      "Message:",
+      formData.message,
+    ].join("\n");
 
-    const customizedMessage = `
-SOURCE: Telangana Chess Centre
-INQUIRY TYPE: ${formData.inquiryType}
-------------------------------------------
-MESSAGE:
-${formData.message}
-    `;
+    window.open(
+      `https://wa.me/919864646481?text=${encodeURIComponent(whatsappMessage)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
 
-    const templateParams = {
-      from_name: formData.name,
-      from_email: formData.email,
-      phone: formData.phone,
-      subject: formData.subject || `New Inquiry: ${formData.inquiryType}`,
-      inquiry_type: formData.inquiryType,
-      message: customizedMessage,
-    };
-
-    try {
-      const result = await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, PUBLIC_KEY);
-      
-      if (result.status === 200) {
-        setIsSubmitted(true);
-        setFormData({
-          name: "",
-          email: "",
-          phone: "",
-          subject: "",
-          message: "",
-          inquiryType: "",
-        });
-        setTimeout(() => setIsSubmitted(false), 6000);
-      }
-    } catch (err) {
-      console.error("EmailJS Error:", err);
-      setError("Failed to send message. Please reach us directly at telanganachesscentre@gmail.com or call +91 9864646481.");
-    } finally {
-      setIsSending(false);
-    }
+    setIsSubmitted(true);
+    setFormData({ name: "", email: "", phone: "", subject: "", message: "", inquiryType: "" });
+    setTimeout(() => setIsSubmitted(false), 5000);
   };
 
   return (
@@ -221,10 +198,8 @@ ${formData.message}
                   <div className="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center mb-6 border border-emerald-100 shadow-lg">
                     <CheckCircle className="w-10 h-10 text-emerald-600" />
                   </div>
-                  <h3 className="text-3xl font-black text-slate-950 mb-3 tracking-tight">Inquiry Received!</h3>
-                  <p className="text-slate-600 font-medium max-w-sm mx-auto text-sm sm:text-base leading-relaxed">
-                    Thank you for reaching out to Telangana Chess Centre. Our coaching panel will review your requirements and call you shortly.
-                  </p>
+                  <h3 className="text-3xl font-black text-slate-950 mb-3 tracking-tight">Opening WhatsApp!</h3>
+                  <p className="text-slate-600 font-medium max-w-sm mx-auto text-sm sm:text-base leading-relaxed">Your details are ready in WhatsApp — please press send there to complete your inquiry.</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
